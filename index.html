@@ -146,6 +146,14 @@
       color: transparent;
     }
 
+    h1.hero-heading {
+      line-height: 1.25;
+    }
+
+    .hero-heading .heading-accent-gradient {
+      padding-bottom: 0.12em;
+    }
+
     /* ==========================================================================
        Reference Banner Diagonal Stripes & Architectural Background
        ========================================================================== */
@@ -515,6 +523,16 @@
         >
           Changelog
         </a>
+        <a
+          href="#donate"
+          class="inline-flex items-center gap-1.5 text-sm font-medium text-brand-muted transition-colors hover:text-white focus:outline-none focus-visible:text-brand-cyan"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 8h13v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8Z" />
+            <path d="M18 10h1a2.5 2.5 0 1 1 0 5h-2M8 4c0 1.2 1.5 1.2 1.5 2.4M13 4c0 1.2 1.5 1.2 1.5 2.4" />
+          </svg>
+          <span>Buy Me a Coffee</span>
+        </a>
       </nav>
 
       <!-- Right: GitHub Repository Placeholder & Prominent Download CTA -->
@@ -597,6 +615,16 @@
           class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-brand-muted hover:bg-navy-900 hover:text-white"
         >
           Changelog
+        </a>
+        <a
+          href="#donate"
+          class="mobile-nav-link flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-brand-muted hover:bg-navy-900 hover:text-white"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 8h13v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8Z" />
+            <path d="M18 10h1a2.5 2.5 0 1 1 0 5h-2M8 4c0 1.2 1.5 1.2 1.5 2.4M13 4c0 1.2 1.5 1.2 1.5 2.4" />
+          </svg>
+          <span>Buy Me a Coffee</span>
         </a>
         <div class="my-2 border-t border-white/10 pt-3 flex flex-col gap-2.5">
           <a
@@ -802,7 +830,7 @@
             </div>
 
             <!-- Main Hero Heading -->
-            <h1 class="font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.45rem]">
+            <h1 class="hero-heading font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.45rem]">
               Your Git Workflow.
               <span class="block heading-accent-gradient mt-1">Reimagined.</span>
             </h1>
@@ -1734,6 +1762,45 @@ val autoStashOnSwitch = true</pre>
         </div>
       </div>
     </section>
+
+    <!-- ======================================================================
+         G. DONATION SECTION — SUPPORT PANDA GIT DEVELOPMENT
+         ====================================================================== -->
+    <section id="donate" class="relative overflow-hidden border-y border-brand-cyan/15 bg-[#0A132B] py-16 sm:py-20">
+      <div
+        class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_82%_50%,rgba(34,211,238,0.12),rgba(10,19,43,0)_42%)]"
+        aria-hidden="true"
+      ></div>
+
+      <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal-on-scroll grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
+          <div class="text-center lg:col-span-7 lg:text-left">
+            <div class="mb-5 flex items-center justify-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-brand-cyan lg:justify-start">
+              <span class="h-px w-8 bg-brand-cyan"></span>
+              Community supported
+            </div>
+            <h2 class="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+              Help shape <span class="text-brand-cyan">what comes next.</span>
+            </h2>
+            <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-brand-muted sm:text-lg lg:mx-0">
+              PandaGit is free to use. If it helps your workflow, a donation helps support its continued development. Thank you for being part of the journey.
+            </p>
+            <div class="mx-auto mt-7 flex max-w-md items-center gap-3 border-l-2 border-brand-cyan py-1 pl-4 text-left text-sm text-brand-muted lg:mx-0">
+              <span>Scan the QR code with your banking app to donate.</span>
+            </div>
+          </div>
+
+          <div class="flex justify-center lg:col-span-5 lg:justify-end">
+            <img
+              src="./img/qr-sepay.png"
+              alt="QR code to donate to PandaGit development"
+              class="h-auto w-full max-w-[280px] rounded-lg bg-white p-2 shadow-[0_20px_60px_rgba(0,0,0,0.35)]"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ========================================================================
@@ -1772,6 +1839,15 @@ val autoStashOnSwitch = true</pre>
             <li><a href="#screenshots" class="transition-colors hover:text-white">Screenshots</a></li>
             <li><a href="#changelog" class="transition-colors hover:text-white">Changelog</a></li>
             <li><a href="#download" class="transition-colors hover:text-white">Download</a></li>
+            <li>
+              <a href="#donate" class="inline-flex items-center gap-2 transition-colors hover:text-white">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 8h13v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8Z" />
+                  <path d="M18 10h1a2.5 2.5 0 1 1 0 5h-2M8 4c0 1.2 1.5 1.2 1.5 2.4M13 4c0 1.2 1.5 1.2 1.5 2.4" />
+                </svg>
+                <span>Buy Me a Coffee</span>
+              </a>
+            </li>
           </ul>
         </div>
 
