@@ -292,7 +292,7 @@
        ========================================================================== */
     @keyframes circuitPulse {
       0%, 100% {
-        opacity: 0.78;
+        opacity: 0.86;
       }
       50% {
         opacity: 1;
@@ -301,6 +301,7 @@
 
     .circuit-traces {
       animation: circuitPulse 5.5s ease-in-out infinite;
+      filter: drop-shadow(0 0 3px rgba(34, 211, 238, 0.45));
     }
 
     /* ==========================================================================
@@ -523,19 +524,9 @@
         >
           Changelog
         </a>
-        <a
-          href="#donate"
-          class="inline-flex items-center gap-1.5 text-sm font-medium text-brand-muted transition-colors hover:text-white focus:outline-none focus-visible:text-brand-cyan"
-        >
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 8h13v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8Z" />
-            <path d="M18 10h1a2.5 2.5 0 1 1 0 5h-2M8 4c0 1.2 1.5 1.2 1.5 2.4M13 4c0 1.2 1.5 1.2 1.5 2.4" />
-          </svg>
-          <span>Buy Me a Coffee</span>
-        </a>
       </nav>
 
-      <!-- Right: GitHub Repository Placeholder & Prominent Download CTA -->
+      <!-- Right: GitHub Repository & Prominent Donation CTA -->
       <div class="hidden md:flex items-center gap-4">
         <a
           href="https://github.com/long2604205/panda-git-platform"
@@ -555,19 +546,14 @@
         </a>
 
         <a
-          href="#download"
+          href="#donate"
           class="btn-primary-gradient inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan"
         >
-          <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path
-              d="M10 3.5V12.5M10 12.5L6.5 9M10 12.5L13.5 9M4 16.5H16"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 8h13v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8Z" />
+            <path d="M18 10h1a2.5 2.5 0 1 1 0 5h-2M8 4c0 1.2 1.5 1.2 1.5 2.4M13 4c0 1.2 1.5 1.2 1.5 2.4" />
           </svg>
-          <span>Download</span>
+          <span>Buy Me a Coffee</span>
         </a>
       </div>
 
@@ -616,16 +602,6 @@
         >
           Changelog
         </a>
-        <a
-          href="#donate"
-          class="mobile-nav-link flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-brand-muted hover:bg-navy-900 hover:text-white"
-        >
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 8h13v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8Z" />
-            <path d="M18 10h1a2.5 2.5 0 1 1 0 5h-2M8 4c0 1.2 1.5 1.2 1.5 2.4M13 4c0 1.2 1.5 1.2 1.5 2.4" />
-          </svg>
-          <span>Buy Me a Coffee</span>
-        </a>
         <div class="my-2 border-t border-white/10 pt-3 flex flex-col gap-2.5">
           <a
             href="https://github.com/long2604205/panda-git-platform"
@@ -643,11 +619,14 @@
             <span>GitHub Repository (Placeholder)</span>
           </a>
           <a
-            href="https://github.com/long2604205/panda-git-platform/releases/latest/download/panda-git.exe"
-            download="panda-git.exe"
+            href="#donate"
             class="mobile-nav-link btn-primary-gradient inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-white"
           >
-            <span>Download for Windows</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 8h13v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8Z" />
+              <path d="M18 10h1a2.5 2.5 0 1 1 0 5h-2M8 4c0 1.2 1.5 1.2 1.5 2.4M13 4c0 1.2 1.5 1.2 1.5 2.4" />
+            </svg>
+            <span>Buy Me a Coffee</span>
           </a>
         </div>
       </nav>
@@ -658,7 +637,7 @@
     <!-- ======================================================================
          B. HERO SECTION — BRAND IDENTITY & PRIMARY CONVERSION
          ====================================================================== -->
-    <section class="hero-canvas relative overflow-hidden border-b border-white/10 py-14 sm:py-20 lg:py-24">
+    <section class="hero-canvas relative overflow-x-clip overflow-y-visible border-b border-white/10 py-14 sm:py-20 lg:py-24">
       <!-- Diagonal Purple/Cyan Gradient Stripes matching the official PandaGit banner -->
       <div class="diagonal-stripe-layer" aria-hidden="true">
         <div class="stripe-beam beam-navy-band-1"></div>
@@ -687,93 +666,105 @@
                 aria-hidden="true"
               >
                 <defs>
-                  <linearGradient id="circuitCyanBlue" x1="320" y1="60" x2="460" y2="210" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="circuitCyanBlue" x1="20" y1="90" x2="100" y2="270" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#358BFF" />
                     <stop offset="100%" stop-color="#22D3EE" />
                   </linearGradient>
-                  <linearGradient id="circuitMagentaCyan" x1="170" y1="465" x2="430" y2="275" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="circuitMagentaCyan" x1="410" y1="370" x2="490" y2="100" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#D51AEF" />
                     <stop offset="48%" stop-color="#9227E8" />
                     <stop offset="100%" stop-color="#22D3EE" />
                   </linearGradient>
                 </defs>
 
-                <!-- Upper-Right Circuit Traces -->
+                <!-- Upper-Left Circuit Traces -->
                 <path
-                  d="M312 132 L364 80 L364 56"
+                  d="M92 154 H70 L46 130 H22 V104"
                   stroke="url(#circuitCyanBlue)"
-                  stroke-width="2.6"
+                  stroke-width="2.8"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 />
-                <circle cx="364" cy="50" r="5" stroke="#22D3EE" stroke-width="2.4" fill="#080D25" />
-
+                <circle cx="22" cy="98" r="5" stroke="#22D3EE" stroke-width="2.4" fill="#080D25" />
                 <path
-                  d="M342 158 L412 88"
+                  d="M70 130 V86 L52 68"
                   stroke="url(#circuitCyanBlue)"
-                  stroke-width="2.6"
-                  stroke-linecap="round"
-                />
-                <circle cx="417" cy="83" r="5" stroke="#22D3EE" stroke-width="2.4" fill="#080D25" />
-
-                <path
-                  d="M356 196 L390 162 L390 138"
-                  stroke="url(#circuitCyanBlue)"
-                  stroke-width="2.6"
+                  stroke-width="2.8"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 />
-                <circle cx="390" cy="132" r="5" stroke="#22D3EE" stroke-width="2.4" fill="#080D25" />
+                <circle cx="47" cy="63" r="5" stroke="#22D3EE" stroke-width="2.4" fill="#080D25" />
 
                 <!-- Left-Side Circuit Traces -->
                 <path
-                  d="M112 174 L68 174 L44 150"
-                  stroke="#22D3EE"
-                  stroke-width="2.4"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  opacity="0.88"
-                />
-                <circle cx="39" cy="145" r="4.5" stroke="#22D3EE" stroke-width="2.2" fill="#080D25" />
-
-                <path
-                  d="M98 214 L52 214 L26 240"
-                  stroke="#358BFF"
-                  stroke-width="2.4"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  opacity="0.85"
-                />
-                <circle cx="21" cy="245" r="4.5" stroke="#22D3EE" stroke-width="2.2" fill="#080D25" />
-
-                <!-- Lower-Right Magenta-to-Cyan Circuit Traces -->
-                <path
-                  d="M332 340 L372 300 L372 278"
-                  stroke="url(#circuitMagentaCyan)"
-                  stroke-width="2.6"
+                  d="M100 264 H72 L48 288 H22"
+                  stroke="url(#circuitCyanBlue)"
+                  stroke-width="2.8"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 />
-                <circle cx="372" cy="272" r="5" stroke="#22D3EE" stroke-width="2.4" fill="#080D25" />
+                <circle cx="16" cy="288" r="5" stroke="#22D3EE" stroke-width="2.4" fill="#080D25" />
+                <path
+                  d="M72 264 V220 L48 196"
+                  stroke="url(#circuitCyanBlue)"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="43" cy="191" r="5" stroke="#22D3EE" stroke-width="2.4" fill="#080D25" />
 
                 <path
-                  d="M232 458 L272 418 L314 418 L404 328"
+                  d="M116 374 H86 L62 398 H30"
+                  stroke="url(#circuitCyanBlue)"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="24" cy="403" r="5" stroke="#22D3EE" stroke-width="2.4" fill="#080D25" />
+
+                <!-- Upper-Right Circuit Traces -->
+                <path
+                  d="M408 148 H434 L458 124 H482 V98"
                   stroke="url(#circuitMagentaCyan)"
                   stroke-width="2.8"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 />
-                <circle cx="226" cy="464" r="5.2" stroke="#D51AEF" stroke-width="2.4" fill="#080D25" />
-                <circle cx="409" cy="323" r="5.2" stroke="#22D3EE" stroke-width="2.4" fill="#080D25" />
-
+                <circle cx="482" cy="92" r="5" stroke="#22D3EE" stroke-width="2.4" fill="#080D25" />
                 <path
-                  d="M336 426 L386 376 L386 354"
+                  d="M434 124 V82 L456 60"
                   stroke="url(#circuitMagentaCyan)"
-                  stroke-width="2.6"
+                  stroke-width="2.8"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 />
-                <circle cx="386" cy="348" r="5" stroke="#22D3EE" stroke-width="2.4" fill="#080D25" />
+                <circle cx="461" cy="55" r="5" stroke="#22D3EE" stroke-width="2.4" fill="#080D25" />
+
+                <!-- Right-Side and Lower-Right Circuit Traces -->
+                <path
+                  d="M404 258 H432 L456 282 H484"
+                  stroke="url(#circuitMagentaCyan)"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="490" cy="287" r="5" stroke="#22D3EE" stroke-width="2.4" fill="#080D25" />
+                <path
+                  d="M432 258 V218 L454 196"
+                  stroke="url(#circuitMagentaCyan)"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="459" cy="191" r="5" stroke="#22D3EE" stroke-width="2.4" fill="#080D25" />
+                <path
+                  d="M392 372 H428 L452 396 H478"
+                  stroke="url(#circuitMagentaCyan)"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="484" cy="396" r="5" stroke="#22D3EE" stroke-width="2.4" fill="#080D25" />
               </svg>
 
               <!-- Exact Original PandaGit Mascot Image (Unmodified Proportions, Face, Sunglasses & Colors) -->
@@ -841,18 +832,39 @@
             </p>
 
             <!-- Primary & Secondary CTAs -->
-            <div class="mt-8 flex flex-col items-stretch justify-center gap-3.5 sm:flex-row sm:items-center lg:justify-start">
-              <a
-                href="https://github.com/long2604205/panda-git-platform/releases/latest/download/panda-git.exe"
-                download="panda-git.exe"
-                class="btn-primary-gradient inline-flex items-center justify-center gap-3 rounded-xl px-7 py-3.5 text-base font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan"
-              >
-                <!-- Windows Icon -->
-                <svg class="h-5 w-5 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3 3h8.5v8.5H3V3zm9.5 0H21v8.5h-8.5V3zM3 12.5h8.5V21H3v-8.5zm9.5 0H21V21h-8.5v-8.5z" />
-                </svg>
-                <span>Download for Windows</span>
-              </a>
+            <div class="mt-8 flex flex-col items-start gap-3.5 sm:flex-row sm:items-start">
+              <details id="download" class="group relative z-20 w-56 max-w-full">
+                <summary class="btn-primary-gradient flex w-full cursor-pointer list-none items-center justify-center gap-2.5 rounded-xl px-7 py-3.5 text-base font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M10 3.5v9m0 0L6.5 9M10 12.5 13.5 9M4 16.5h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Download</span>
+                </summary>
+                <div class="absolute left-0 top-full z-30 mt-2 grid w-full gap-1 rounded-xl border border-white/10 bg-navy-950 p-2 shadow-xl">
+                  <a
+                    href="./resource/panda-git.exe"
+                    download="panda-git.exe"
+                    class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 rounded-lg px-4 py-2 text-left transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan"
+                  >
+                    <span class="min-w-0">
+                      <span class="block text-sm font-semibold text-white">Installer</span>
+                      <span class="mt-0.5 block text-xs text-brand-muted">Windows installer</span>
+                    </span>
+                    <span class="rounded-md border border-brand-cyan/25 bg-brand-cyan/10 px-2 py-1 font-mono text-[10px] font-semibold tracking-wide text-brand-cyan">.EXE</span>
+                  </a>
+                  <a
+                    href="./resource/panda-git.zip"
+                    download="panda-git.zip"
+                    class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 rounded-lg px-4 py-2 text-left transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan"
+                  >
+                    <span class="min-w-0">
+                      <span class="block text-sm font-semibold text-white">Portable</span>
+                      <span class="mt-0.5 block text-xs text-brand-muted">Extract and run</span>
+                    </span>
+                    <span class="rounded-md border border-brand-cyan/25 bg-brand-cyan/10 px-2 py-1 font-mono text-[10px] font-semibold tracking-wide text-brand-cyan">.ZIP</span>
+                  </a>
+                </div>
+              </details>
 
               <a
                 href="#features"
@@ -1678,93 +1690,7 @@ val autoStashOnSwitch = true</pre>
     </section>
 
     <!-- ======================================================================
-         F. DOWNLOAD SECTION — CONVERSION-FOCUSED WINDOWS PACKAGE
-         ====================================================================== -->
-    <section id="download" class="relative overflow-hidden py-20 sm:py-24">
-      <!-- Subtle Diagonal Accent Background -->
-      <div
-        class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(146,39,232,0.18),rgba(8,13,37,0)_65%)]"
-        aria-hidden="true"
-      ></div>
-
-      <div class="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div
-          class="reveal-on-scroll relative overflow-hidden rounded-2xl border border-brand-cyan/30 bg-gradient-to-br from-navy-900 via-[#0C193B] to-navy-950 p-8 shadow-2xl sm:p-12"
-        >
-          <!-- Decorative Corner Circuit Accent -->
-          <svg
-            class="pointer-events-none absolute right-0 top-0 h-44 w-44 opacity-35"
-            viewBox="0 0 180 180"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path d="M180 34H122L94 62H56" stroke="#22D3EE" stroke-width="2" />
-            <circle cx="51" cy="62" r="4" stroke="#22D3EE" stroke-width="2" />
-            <path d="M180 74H138L114 98H82" stroke="#D51AEF" stroke-width="2" />
-            <circle cx="77" cy="98" r="4" stroke="#D51AEF" stroke-width="2" />
-          </svg>
-
-          <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            <!-- Left Content -->
-            <div class="lg:col-span-7">
-              <div class="inline-flex items-center gap-2 rounded-md border border-white/15 bg-navy-950/90 px-3 py-1 font-mono text-xs text-brand-cyan">
-                <span>OFFICIAL WINDOWS RELEASE</span>
-              </div>
-
-              <h2 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                Ready to Take Control of Your Git Workflow?
-              </h2>
-
-              <p class="mt-4 text-base leading-relaxed text-brand-muted sm:text-lg">
-                Get PandaGit for Windows and experience a more focused way to work with Git.
-              </p>
-
-              <!-- Release Specification Badges -->
-              <dl class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3 font-mono text-xs">
-                <div class="rounded-lg border border-white/10 bg-navy-950/85 px-3.5 py-2.5">
-                  <dt class="text-[10px] uppercase tracking-wider text-brand-muted">Version</dt>
-                  <dd class="mt-1 font-semibold text-white">PandaGit 2026.3</dd>
-                </div>
-                <div class="rounded-lg border border-white/10 bg-navy-950/85 px-3.5 py-2.5">
-                  <dt class="text-[10px] uppercase tracking-wider text-brand-muted">Platform</dt>
-                  <dd class="mt-1 font-semibold text-white">Windows 10 / 11</dd>
-                </div>
-                <div class="rounded-lg border border-white/10 bg-navy-950/85 px-3.5 py-2.5">
-                  <dt class="text-[10px] uppercase tracking-wider text-brand-muted">Distribution</dt>
-                  <dd class="mt-1 font-semibold text-brand-cyan">ZIP Package</dd>
-                </div>
-              </dl>
-            </div>
-
-            <!-- Right Download Action Card -->
-            <div class="lg:col-span-5">
-              <div class="rounded-xl border border-white/15 bg-navy-950/95 p-6 text-center shadow-inner">
-                <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center overflow-hidden rounded-xl border border-brand-purple/40 bg-black">
-                  <img src="./img/logo.png" alt="PandaGit" data-panda-mascot class="h-full w-full object-contain" />
-                </div>
-
-                <div class="font-display text-lg font-bold text-white">PandaGit 2026.3</div>
-                <div class="mt-0.5 font-mono text-xs text-brand-muted">Windows 10 / Windows 11 • panda-git.zip</div>
-
-                <a
-                  href="https://github.com/long2604205/panda-git-platform/releases/latest/download/panda-git.zip"
-                  download="panda-git.zip"
-                  class="btn-primary-gradient mt-5 flex w-full items-center justify-center gap-2.5 rounded-xl px-6 py-4 text-base font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan"
-                >
-                  <svg class="h-5 w-5 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M3 3h8.5v8.5H3V3zm9.5 0H21v8.5h-8.5V3zM3 12.5h8.5V21H3v-8.5zm9.5 0H21V21h-8.5v-8.5z" />
-                  </svg>
-                  <span>Download</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         G. DONATION SECTION — SUPPORT PANDA GIT DEVELOPMENT
+         F. DONATION SECTION — SUPPORT PANDA GIT DEVELOPMENT
          ====================================================================== -->
     <section id="donate" class="relative overflow-hidden border-y border-brand-cyan/15 bg-[#0A132B] py-16 sm:py-20">
       <div
@@ -2051,6 +1977,32 @@ val autoStashOnSwitch = true</pre>
         });
       }
 
+      function initDownloadMenu() {
+        const downloadMenu = document.getElementById('download');
+        if (!downloadMenu) return;
+
+        const summary = downloadMenu.querySelector('summary');
+
+        document.addEventListener('click', function (event) {
+          if (downloadMenu.open && event.target instanceof Node && !downloadMenu.contains(event.target)) {
+            downloadMenu.open = false;
+          }
+        });
+
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && downloadMenu.open) {
+            downloadMenu.open = false;
+            summary.focus();
+          }
+        });
+
+        downloadMenu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            downloadMenu.open = false;
+          });
+        });
+      }
+
       /* ----------------------------------------------------------------------
          3. Interactive Desktop UI Preview Tabs & Commit Inspector
          ---------------------------------------------------------------------- */
@@ -2234,6 +2186,7 @@ val autoStashOnSwitch = true</pre>
       document.addEventListener('DOMContentLoaded', function () {
         initMascotImages();
         initMobileMenu();
+        initDownloadMenu();
         initWorkspacePreview();
         initScrollReveal();
       });
