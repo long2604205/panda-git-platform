@@ -28,6 +28,446 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
+    html,
+    body {
+      height: 100%;
+    }
+
+    body {
+      display: block;
+      overflow-y: hidden;
+    }
+
+    #top-nav {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      width: 100%;
+    }
+
+    main {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    main > .page-panel {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 0;
+      padding-top: 5rem !important;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+      touch-action: pan-y;
+      transform: translate3d(0, 100%, 0);
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    main > .page-panel::-webkit-scrollbar {
+      display: none;
+    }
+
+    main > .page-panel.active {
+      z-index: 10;
+      transform: none;
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    main > #features,
+    main > #git-workflows,
+    main > #screenshots,
+    main > #why-pandagit,
+    main > #changelog,
+    main > #donate {
+      display: flex;
+      flex-direction: column;
+    }
+
+    main > #features > div:first-child,
+    main > #git-workflows > div:first-child,
+    main > #screenshots > div:first-child,
+    main > #why-pandagit > div:first-child,
+    main > #changelog > div:first-child,
+    main > #donate > div:nth-child(2) {
+      margin-top: auto;
+      margin-bottom: auto;
+    }
+
+    .page-dots {
+      position: fixed;
+      top: 50%;
+      right: 1.25rem;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      transform: translateY(-50%);
+    }
+
+    .page-dot {
+      width: 0.65rem;
+      height: 0.65rem;
+      padding: 0;
+      border: 0;
+      border-radius: 9999px;
+      background: rgba(170, 178, 197, 0.4);
+      cursor: pointer;
+      transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .page-dot[aria-current="true"] {
+      background: var(--color-cyan);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.8);
+      transform: scale(1.25);
+    }
+
+    .page-dot:focus-visible {
+      outline: 2px solid var(--color-cyan);
+      outline-offset: 4px;
+    }
+
+    .scroll-hint {
+      position: fixed;
+      right: 0;
+      bottom: 1rem;
+      left: 0;
+      z-index: 60;
+      color: rgba(170, 178, 197, 0.6);
+      font: 500 0.65rem 'JetBrains Mono', monospace;
+      letter-spacing: 0.18em;
+      text-align: center;
+      pointer-events: none;
+      animation: scrollHintBounce 2s ease-in-out infinite;
+    }
+
+    .scroll-hint.is-hidden {
+      opacity: 0;
+      animation: none;
+    }
+
+    main > #home {
+      display: flex;
+      flex-direction: column;
+    }
+
+    #home .home-hero-content {
+      margin-top: auto;
+    }
+
+    .home-feature-showcase {
+      margin-top: 1.5rem;
+      margin-bottom: auto;
+    }
+
+    .home-tool-card {
+      display: flex;
+      min-height: 6rem;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 1rem;
+      border: 1px solid rgba(170, 178, 197, 0.15);
+      border-radius: 0.875rem;
+      background: rgba(11, 22, 50, 0.72);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .home-tool-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(34, 211, 238, 0.4);
+      background: rgba(15, 30, 66, 0.9);
+    }
+
+    .home-tool-icon {
+      display: flex;
+      width: 2.25rem;
+      height: 2.25rem;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(170, 178, 197, 0.16);
+      border-radius: 0.625rem;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .home-tool-icon svg {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    .home-tool-title,
+    .home-tool-copy {
+      display: block;
+    }
+
+    .home-tool-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #FFFFFF;
+    }
+
+    .home-tool-copy {
+      margin-top: 0.25rem;
+      font-size: 0.75rem;
+      line-height: 1.45;
+      color: var(--color-muted-gray);
+    }
+
+    @media (min-width: 768px) and (max-height: 900px) {
+      main > #home {
+        padding-bottom: 1rem !important;
+      }
+
+      #home .home-feature-showcase {
+        margin-top: 1rem;
+      }
+
+      #home .home-feature-showcase > div:first-child {
+        margin-bottom: 0.5rem !important;
+      }
+
+      #home .home-tool-card {
+        min-height: 5.25rem;
+        padding: 0.75rem;
+      }
+
+      #home .home-tool-icon {
+        width: 2rem;
+        height: 2rem;
+      }
+
+      main > #features,
+      main > #git-workflows,
+      main > #screenshots,
+      main > #why-pandagit {
+        padding-top: 5rem !important;
+        padding-bottom: 0 !important;
+      }
+
+      #features .mt-14 {
+        margin-top: 1rem !important;
+      }
+
+      #features .feature-card {
+        padding: 1rem !important;
+      }
+
+      #git-workflows .mt-10 {
+        margin-top: 0.75rem !important;
+      }
+
+      #git-workflows .grid {
+        gap: 0.75rem !important;
+      }
+
+      #git-workflows .feature-card {
+        padding: 0.625rem !important;
+      }
+
+      #git-workflows .feature-card > div:first-child {
+        width: 2.25rem;
+        height: 2.25rem;
+        margin-bottom: 0.25rem !important;
+      }
+
+      #git-workflows .feature-card h3 {
+        font-size: 0.95rem;
+        line-height: 1.3;
+      }
+
+      #git-workflows .feature-card p {
+        margin-top: 0.375rem !important;
+        font-size: 0.8rem;
+        line-height: 1.4;
+      }
+
+      #git-workflows > div:first-child > div:first-child > p:last-child {
+        font-size: 0.875rem;
+        line-height: 1.4;
+      }
+
+      #features .feature-card > div:first-child {
+        width: 2.25rem;
+        height: 2.25rem;
+        margin-bottom: 0.5rem !important;
+      }
+
+      #features .feature-card h3 {
+        font-size: 1rem;
+        line-height: 1.35;
+      }
+
+      #features .feature-card p {
+        margin-top: 0.5rem !important;
+      }
+
+      #screenshots .reveal-on-scroll.mt-10 {
+        margin-top: 0.75rem !important;
+      }
+
+      #screenshots .desktop-window {
+        margin-top: 0 !important;
+      }
+
+      #screenshots [role="tablist"] {
+        flex-wrap: nowrap !important;
+        gap: 0.25rem !important;
+      }
+
+      #screenshots .preview-tab-btn {
+        padding-right: 0.65rem !important;
+        padding-left: 0.65rem !important;
+        font-size: 0.75rem !important;
+        white-space: nowrap;
+      }
+
+      #why-pandagit .grid {
+        gap: 1rem !important;
+      }
+
+      #changelog .grid > div {
+        min-height: 36vh;
+        padding: 1.5rem !important;
+      }
+
+      #changelog .mt-8 {
+        margin-top: 1.5rem !important;
+      }
+
+      #changelog .grid ul {
+        font-size: 0.95rem;
+        line-height: 1.65;
+      }
+    }
+
+    @media (min-width: 768px) and (max-width: 1199px) and (max-height: 900px) {
+      #git-workflows .feature-card {
+        padding: 0.5rem !important;
+      }
+
+      #git-workflows .mt-10 {
+        margin-top: 0.5rem !important;
+      }
+
+      #git-workflows .grid {
+        gap: 0.5rem !important;
+      }
+
+      #features .mt-14 {
+        margin-top: 0.75rem !important;
+      }
+
+      #features .feature-card {
+        padding: 0.75rem 1rem !important;
+      }
+
+      #git-workflows .feature-card p {
+        font-size: 0.75rem;
+        line-height: 1.35;
+      }
+
+      #screenshots > div:first-child > div:first-child > p:last-child {
+        font-size: 0.875rem;
+        line-height: 1.35;
+      }
+
+      #screenshots .reveal-on-scroll.mt-10 {
+        margin-top: 0.5rem !important;
+      }
+
+      #why-pandagit ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem !important;
+      }
+
+      #why-pandagit ul > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 0 !important;
+      }
+
+      #why-pandagit li {
+        gap: 0.5rem;
+      }
+
+      #why-pandagit li p {
+        font-size: 0.8rem;
+        line-height: 1.35;
+      }
+
+      #home .hero-release-label {
+        margin-bottom: 0.75rem !important;
+      }
+
+      #home .hero-brand-lockup {
+        margin-bottom: 0.5rem !important;
+      }
+
+      #home .hero-heading {
+        font-size: 2.5rem !important;
+        line-height: 1.15;
+      }
+
+      #home .hero-description {
+        margin-top: 1rem !important;
+        font-size: 1rem !important;
+      }
+
+      #home .hero-actions {
+        margin-top: 1.25rem !important;
+      }
+
+      #home .hero-metadata {
+        margin-top: 1rem !important;
+        gap: 0.5rem 0.75rem !important;
+        padding-top: 0.625rem !important;
+        font-size: 0.75rem !important;
+      }
+
+      #home .home-tool-card {
+        min-height: 5rem;
+        gap: 0.5rem;
+        padding: 0.625rem;
+      }
+
+      #home .home-tool-icon {
+        width: 1.75rem;
+        height: 1.75rem;
+      }
+
+      #home .home-tool-title {
+        font-size: 0.8rem;
+      }
+
+      #home .home-tool-copy {
+        font-size: 0.7rem;
+        line-height: 1.35;
+      }
+    }
+
+    @keyframes scrollHintBounce {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-0.4rem);
+      }
+    }
+
     /* Brand-matched page and element scrollbars */
     html {
       scrollbar-width: thin;
@@ -375,6 +815,14 @@
         scroll-behavior: auto;
       }
 
+      .scroll-hint {
+        animation: none;
+      }
+
+      .page-dot {
+        transition: none;
+      }
+
       .circuit-traces {
         animation: none;
       }
@@ -442,6 +890,24 @@
     html[data-theme="light"] .feature-card:hover {
       border-color: rgba(53, 139, 255, 0.48);
       box-shadow: 0 18px 38px -14px rgba(30, 41, 59, 0.2), 0 0 24px -8px rgba(146, 39, 232, 0.16);
+    }
+
+    html[data-theme="light"] .home-tool-card {
+      border-color: rgba(30, 41, 59, 0.14);
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    html[data-theme="light"] .home-tool-card:hover {
+      background: #FFFFFF;
+      border-color: rgba(34, 211, 238, 0.55);
+    }
+
+    html[data-theme="light"] .home-tool-title {
+      color: #172033;
+    }
+
+    html[data-theme="light"] .home-tool-copy {
+      color: #475569;
     }
 
     html[data-theme="light"] .btn-secondary-outline {
@@ -534,10 +1000,6 @@
     }
 
     html[data-theme="light"] #donate {
-      background-color: #FFFFFF !important;
-    }
-
-    html[data-theme="light"] footer {
       background-color: #FFFFFF !important;
     }
 

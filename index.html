@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="./img/logo.png" />
   <meta
     name="description"
-    content="PandaGit is a dedicated Windows desktop Git client built on the IntelliJ Platform. Visualize commit history, manage branches, resolve three-way merges, and streamline your Git workflow."
+    content="PandaGit is a Windows Git client built from an IntelliJ IDEA fork, with searchable history, partial commits, changelists, branch workflows, shelving, and three-way conflict resolution."
   />
   <meta name="theme-color" content="#080D25" />
 
@@ -65,7 +65,7 @@
     <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
       <!-- Left: PandaGit Mascot Avatar & Official Wordmark -->
       <a
-        href="#"
+        href="#home"
         class="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan rounded-lg"
         aria-label="PandaGit Home"
       >
@@ -105,12 +105,18 @@
       </a>
 
       <!-- Center: Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-8" aria-label="Primary Navigation">
+      <nav class="hidden xl:flex items-center gap-8" aria-label="Primary Navigation">
         <a
           href="#features"
           class="text-sm font-medium text-brand-muted transition-colors hover:text-white focus:outline-none focus-visible:text-brand-cyan"
         >
           Features
+        </a>
+        <a
+          href="#git-workflows"
+          class="text-sm font-medium text-brand-muted transition-colors hover:text-white focus:outline-none focus-visible:text-brand-cyan"
+        >
+          Workflows
         </a>
         <a
           href="#why-pandagit"
@@ -133,7 +139,7 @@
       </nav>
 
       <!-- Right: GitHub Repository & Prominent Donation CTA -->
-      <div class="hidden md:flex items-center gap-4">
+      <div class="hidden xl:flex items-center gap-4">
         <a
           href="https://github.com/long2604205/panda-git-platform"
           target="_blank"
@@ -183,7 +189,7 @@
       <button
         id="mobile-menu-btn"
         type="button"
-        class="inline-flex items-center justify-center rounded-lg border border-white/15 bg-navy-900 p-2 text-brand-muted hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan md:hidden"
+        class="inline-flex items-center justify-center rounded-lg border border-white/15 bg-navy-900 p-2 text-brand-muted hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan xl:hidden"
         aria-controls="mobile-menu"
         aria-expanded="false"
         aria-label="Toggle navigation menu"
@@ -198,13 +204,19 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden border-t border-white/10 bg-navy-950/98 px-4 pb-5 pt-3 md:hidden">
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-navy-950/98 px-4 pb-5 pt-3 xl:hidden">
       <nav class="flex flex-col space-y-2" aria-label="Mobile Navigation">
         <a
           href="#features"
           class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-brand-muted hover:bg-navy-900 hover:text-white"
         >
           Features
+        </a>
+        <a
+          href="#git-workflows"
+          class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-brand-muted hover:bg-navy-900 hover:text-white"
+        >
+          Git Workflows
         </a>
         <a
           href="#why-pandagit"
@@ -255,11 +267,14 @@
     </div>
   </header>
 
+  <nav id="page-dots" class="page-dots" aria-label="Page navigation"></nav>
+  <div id="scroll-hint" class="scroll-hint" aria-hidden="true">SCROLL TO EXPLORE</div>
+
   <main>
     <!-- ======================================================================
          B. HERO SECTION — BRAND IDENTITY & PRIMARY CONVERSION
          ====================================================================== -->
-    <section class="hero-canvas relative overflow-x-clip overflow-y-visible border-b border-white/10 py-14 sm:py-20 lg:py-24">
+    <section id="home" class="page-panel active hero-canvas relative overflow-x-clip overflow-y-visible border-b border-white/10 py-14 sm:py-20 lg:py-24">
       <!-- Diagonal Purple/Cyan Gradient Stripes matching the official PandaGit banner -->
       <div class="diagonal-stripe-layer" aria-hidden="true">
         <div class="stripe-beam beam-navy-band-1"></div>
@@ -272,7 +287,7 @@
         <div class="stripe-beam beam-br-magenta"></div>
       </div>
 
-      <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="home-hero-content relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           <!-- Left Column: Official PandaGit Mascot + Glowing Circuit Traces -->
           <div class="lg:col-span-5 flex justify-center">
@@ -406,7 +421,7 @@
           <div class="lg:col-span-7 text-center lg:text-left">
             <!-- Release Information Label -->
             <div
-              class="mb-5 inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-brand-cyan/30 bg-navy-900/90 px-4 py-1.5 text-xs font-mono tracking-wide text-brand-cyan shadow-sm lg:justify-start"
+              class="hero-release-label mb-5 inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-brand-cyan/30 bg-navy-900/90 px-4 py-1.5 text-xs font-mono tracking-wide text-brand-cyan shadow-sm lg:justify-start"
             >
               <span class="h-2 w-2 rounded-full bg-brand-cyan"></span>
               <span>RELEASE 2026.3</span>
@@ -415,7 +430,7 @@
             </div>
 
             <!-- Official PandaGit Brand Title Lockup -->
-            <div class="mb-3 flex items-center justify-center gap-3 lg:justify-start">
+            <div class="hero-brand-lockup mb-3 flex items-center justify-center gap-3 lg:justify-start">
               <span class="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
                 <span class="text-white">Panda</span><span class="brand-git-gradient relative inline-flex items-baseline">G<span class="relative inline-block">i<svg
                       class="pointer-events-none absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2"
@@ -449,12 +464,12 @@
             </h1>
 
             <!-- Supporting Copy -->
-            <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-brand-muted sm:text-lg lg:mx-0">
-              Take control of your repositories with a powerful, streamlined Git client built for developers who want clarity, speed, and control.
+            <p class="hero-description mx-auto mt-6 max-w-2xl text-base leading-relaxed text-brand-muted sm:text-lg lg:mx-0">
+              Built from an IntelliJ IDEA fork, PandaGit brings powerful Git history, commit, branch, and merge tools into a focused Windows desktop client.
             </p>
 
             <!-- Primary & Secondary CTAs -->
-            <div class="mt-8 flex flex-col items-start gap-3.5 sm:flex-row sm:items-start">
+            <div class="hero-actions mt-8 flex flex-col items-start gap-3.5 sm:flex-row sm:items-start">
               <details id="download" class="group relative z-20 w-56 max-w-full">
                 <summary class="btn-primary-gradient flex w-full cursor-pointer list-none items-center justify-center gap-2.5 rounded-xl px-7 py-3.5 text-base font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan">
                   <svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -507,7 +522,7 @@
 
             <!-- Platform & Version Metadata Strip -->
             <div
-              class="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 border-t border-white/10 pt-5 text-xs font-medium text-brand-muted sm:text-sm lg:justify-start"
+              class="hero-metadata mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 border-t border-white/10 pt-5 text-xs font-medium text-brand-muted sm:text-sm lg:justify-start"
             >
               <div class="inline-flex items-center gap-2">
                 <svg class="h-4 w-4 text-brand-cyan" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -551,12 +566,92 @@
           </div>
         </div>
       </div>
+
+      <div class="home-feature-showcase relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-3 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-cyan sm:text-xs">
+              IntelliJ IDEA Git Toolkit
+            </p>
+            <h2 class="mt-1 font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
+              Every part of your Git workflow
+            </h2>
+          </div>
+          <a
+            href="#git-workflows"
+            class="inline-flex items-center gap-2 text-xs font-semibold text-brand-cyan transition-colors hover:text-white sm:text-sm"
+          >
+            Explore all workflows
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4.5 10H15.5M15.5 10 11 5.5M15.5 10 11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <a href="#git-workflows" class="home-tool-card">
+            <span class="home-tool-icon text-brand-cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M5 5h14M5 12h9M5 19h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="17" cy="12" r="2" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="14" cy="19" r="2" stroke="currentColor" stroke-width="1.8" />
+              </svg>
+            </span>
+            <span>
+              <span class="home-tool-title">Commit with precision</span>
+              <span class="home-tool-copy">Changelists, selected files, hunks, and individual lines.</span>
+            </span>
+          </a>
+
+          <a href="#git-workflows" class="home-tool-card">
+            <span class="home-tool-icon text-brand-magenta" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="6" cy="5" r="2" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="6" cy="19" r="2" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="18" cy="12" r="2" stroke="currentColor" stroke-width="1.8" />
+                <path d="M6 7v10M8 18c5 0 8-2 8-5M8 5c5 0 8 2 8 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span>
+              <span class="home-tool-title">Choose your branch strategy</span>
+              <span class="home-tool-copy">Merge, rebase, or cherry-pick with conflict tools close by.</span>
+            </span>
+          </a>
+
+          <a href="#git-workflows" class="home-tool-card">
+            <span class="home-tool-icon text-brand-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M5 6h14M5 12h10M5 18h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="17" cy="12" r="2" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="14" cy="18" r="2" stroke="currentColor" stroke-width="1.8" />
+              </svg>
+            </span>
+            <span>
+              <span class="home-tool-title">Find the story behind a change</span>
+              <span class="home-tool-copy">Search commits, compare revisions, and trace line history.</span>
+            </span>
+          </a>
+
+          <a href="#git-workflows" class="home-tool-card">
+            <span class="home-tool-icon text-brand-cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M5 7.5 12 4l7 3.5v9L12 20l-7-3.5v-9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                <path d="M5.5 7.8 12 11l6.5-3.2M12 11v8.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span>
+              <span class="home-tool-title">Switch tasks without losing work</span>
+              <span class="home-tool-copy">Stash or shelve changes, then restore them when ready.</span>
+            </span>
+          </a>
+        </div>
+      </div>
     </section>
 
     <!-- ======================================================================
          C. FEATURE SHOWCASE — SIX CORE GIT CAPABILITIES
          ====================================================================== -->
-    <section id="features" class="relative border-b border-white/10 bg-navy-900/45 py-20 sm:py-24">
+    <section id="features" class="page-panel relative border-b border-white/10 bg-navy-900/45 py-20 sm:py-24">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <!-- Section Header -->
         <div class="reveal-on-scroll mx-auto max-w-3xl text-center">
@@ -567,7 +662,7 @@
             Purpose-Built Tools for Every Stage of Git
           </h2>
           <p class="mt-4 text-base leading-relaxed text-brand-muted sm:text-lg">
-            Focused version control workflows designed to keep complex commit histories, branches, and merges clear and predictable.
+            From searching a commit to resolving a three-way merge, work through the full Git cycle without leaving your repository workspace.
           </p>
         </div>
 
@@ -600,7 +695,7 @@
             </div>
             <h3 class="font-display text-xl font-bold text-white">Visual Git History</h3>
             <p class="mt-3 text-sm leading-relaxed text-brand-muted sm:text-[0.95rem]">
-              Understand your repository history through an intuitive visual commit graph. Navigate branches, inspect commits, and understand complex histories.
+              Follow local and remote branches in a readable commit graph. Search by hash or message, filter by branch, author, date, or path, then compare revisions and inspect changed files.
             </p>
           </article>
 
@@ -624,7 +719,7 @@
             </div>
             <h3 class="font-display text-xl font-bold text-white">Powerful Branch Management</h3>
             <p class="mt-3 text-sm leading-relaxed text-brand-muted sm:text-[0.95rem]">
-              Create, switch, merge, rename, and manage branches through a streamlined interface.
+              Create, rename, delete, and check out branches from the branch menu. Merge or rebase when integrating work, and cherry-pick a single commit when you only need one change.
             </p>
           </article>
 
@@ -642,7 +737,7 @@
             </div>
             <h3 class="font-display text-xl font-bold text-white">Advanced Diff &amp; Merge</h3>
             <p class="mt-3 text-sm leading-relaxed text-brand-muted sm:text-[0.95rem]">
-              Compare file changes with a powerful diff viewer and resolve merge conflicts with a three-way merge workflow.
+              Compare files or revisions side by side, inspect line-level changes, and open a three-pane conflict resolver. Apply non-conflicting edits, then review the merged result before finishing.
             </p>
           </article>
 
@@ -662,7 +757,7 @@
             </div>
             <h3 class="font-display text-xl font-bold text-white">Interactive Commit Workflow</h3>
             <p class="mt-3 text-sm leading-relaxed text-brand-muted sm:text-[0.95rem]">
-              Review changes, stage individual files or selected lines, write commit messages, and manage your commits.
+              Keep unrelated work apart in changelists, review each diff, and stage selected files, chunks, or lines. Amend or reword a local commit when you need to refine the history.
             </p>
           </article>
 
@@ -685,7 +780,7 @@
             </div>
             <h3 class="font-display text-xl font-bold text-white">Integrated Terminal</h3>
             <p class="mt-3 text-sm leading-relaxed text-brand-muted sm:text-[0.95rem]">
-              Access your terminal directly within the application to execute Git commands and other development workflows.
+              Run Git and shell commands with the repository context close at hand. Check a command's result, then return to branch, log, or change review without switching apps.
             </p>
           </article>
 
@@ -704,7 +799,147 @@
             </div>
             <h3 class="font-display text-xl font-bold text-white">Multi-Repository Management</h3>
             <p class="mt-3 text-sm leading-relaxed text-brand-muted sm:text-[0.95rem]">
-              Switch between repositories and manage multiple projects without repeatedly opening separate application instances.
+              Switch between repository roots in one window and keep the selected repository's branch, log, and local changes in view. Useful when a task spans related projects.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="git-workflows" class="page-panel relative border-b border-white/10 bg-navy-950 py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal-on-scroll mx-auto max-w-3xl text-center">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-brand-magenta">
+            IntelliJ IDEA Git Toolkit
+          </p>
+          <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Advanced Git Workflows, Built In
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-brand-muted sm:text-lg">
+            Go beyond basic commits with the mature version-control workflows inherited from PandaGit's IntelliJ IDEA foundation, from precise staging to history cleanup.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="feature-card reveal-on-scroll p-6">
+            <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-brand-cyan/30 bg-brand-cyan/10 text-brand-cyan">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 5h14M5 12h9M5 19h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="17" cy="12" r="2" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="14" cy="19" r="2" stroke="currentColor" stroke-width="1.8" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white">Searchable Git Log</h3>
+            <p class="mt-2 text-sm leading-relaxed text-brand-muted">
+              Follow commits across branches, search by hash or message, and filter by branch, author, date, or path. Jump to a revision, compare commits, and inspect the files changed in each one.
+            </p>
+          </article>
+
+          <article class="feature-card reveal-on-scroll p-6">
+            <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-brand-blue/35 bg-brand-blue/15 text-brand-blue">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="6" cy="5" r="2" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="6" cy="19" r="2" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="18" cy="12" r="2" stroke="currentColor" stroke-width="1.8" />
+                <path d="M6 7v10M8 5h4a6 6 0 0 1 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M14 12h4v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white">Branches &amp; Tags</h3>
+            <p class="mt-2 text-sm leading-relaxed text-brand-muted">
+              Create or check out branches, compare their histories, and tag key commits as release markers. Keep parallel work organized and easy to revisit.
+            </p>
+          </article>
+
+          <article class="feature-card reveal-on-scroll p-6">
+            <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-brand-purple/35 bg-brand-purple/15 text-brand-magenta">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.8" />
+                <path d="M8 8h8M8 12h5M8 16h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white">Changelists &amp; Partial Commits</h3>
+            <p class="mt-2 text-sm leading-relaxed text-brand-muted">
+              Group edits by task and keep unrelated work separate. Review each diff, then commit selected files, changed chunks, or individual lines while leaving the rest pending.
+            </p>
+          </article>
+
+          <article class="feature-card reveal-on-scroll p-6">
+            <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-brand-blue/35 bg-brand-blue/15 text-brand-blue">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="6" cy="5" r="2" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="6" cy="19" r="2" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="18" cy="12" r="2" stroke="currentColor" stroke-width="1.8" />
+                <path d="M6 7v10M8 18c5 0 8-2 8-5M8 5c5 0 8 2 8 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white">Merge, Rebase &amp; Cherry-pick</h3>
+            <p class="mt-2 text-sm leading-relaxed text-brand-muted">
+              Choose how to integrate work: merge a branch, replay commits on a new base with rebase, or apply one change with cherry-pick. Continue or abort an in-progress operation when needed.
+            </p>
+          </article>
+
+          <article class="feature-card reveal-on-scroll p-6">
+            <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-brand-cyan/30 bg-brand-cyan/10 text-brand-cyan">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 7.5 12 4l7 3.5v9L12 20l-7-3.5v-9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                <path d="M5.5 7.8 12 11l6.5-3.2M12 11v8.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white">Shelf &amp; Stash</h3>
+            <p class="mt-2 text-sm leading-relaxed text-brand-muted">
+              Set unfinished changes aside before switching tasks. Stash all uncommitted work or shelve selected changes, then apply them again when you're ready to continue.
+            </p>
+          </article>
+
+          <article class="feature-card reveal-on-scroll p-6">
+            <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-brand-purple/35 bg-brand-purple/15 text-brand-magenta">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 4h12v16H6zM9 8h6M9 12h6M9 16h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white">File History &amp; Annotations</h3>
+            <p class="mt-2 text-sm leading-relaxed text-brand-muted">
+              Open a file's history, compare revisions, and use line annotations to see which commit last changed a line. Follow that commit back into the wider project log.
+            </p>
+          </article>
+
+          <article class="feature-card reveal-on-scroll p-6">
+            <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-brand-magenta/35 bg-brand-magenta/12 text-brand-magenta">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 4h10M7 20h10M8 4v4l4 4-4 4v4M16 4v4l-4 4 4 4v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white">Edit Local Commit History</h3>
+            <p class="mt-2 text-sm leading-relaxed text-brand-muted">
+              Refine commits before sharing: amend a commit, reword its message, squash related work, or drop an unwanted commit. Review the resulting history before pushing.
+            </p>
+          </article>
+
+          <article class="feature-card reveal-on-scroll p-6">
+            <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-brand-magenta/35 bg-brand-magenta/12 text-brand-magenta">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 8H5V4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M5.5 8a8 8 0 1 1-1 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M12 8v4l2.5 1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white">Revert a Commit</h3>
+            <p class="mt-2 text-sm leading-relaxed text-brand-muted">
+              Undo a commit with a new inverse commit instead of rewriting shared history. Review the changes before confirming and keep collaborators' history intact.
+            </p>
+          </article>
+
+          <article class="feature-card reveal-on-scroll p-6 sm:col-span-2 lg:col-span-1">
+            <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-brand-blue/35 bg-brand-blue/15 text-brand-blue">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 7h16M7 4v6M17 4v6M5 12h14v8H5z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="m9 16 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white">Remote Sync &amp; Review</h3>
+            <p class="mt-2 text-sm leading-relaxed text-brand-muted">
+              Fetch updates, inspect the branch and its commits, then pull or push when you're ready. Keep remote synchronization connected to the history you're reviewing.
             </p>
           </article>
         </div>
@@ -714,7 +949,7 @@
     <!-- ======================================================================
          D. PRODUCT SCREENSHOTS / ILLUSTRATIVE DESKTOP UI PREVIEW
          ====================================================================== -->
-    <section id="screenshots" class="relative border-b border-white/10 bg-navy-950 py-20 sm:py-24">
+    <section id="screenshots" class="page-panel relative border-b border-white/10 bg-navy-950 py-20 sm:py-24">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <!-- Section Heading -->
         <div class="reveal-on-scroll mx-auto max-w-3xl text-center">
@@ -725,7 +960,7 @@
             Designed for Clarity Across Every Commit
           </h2>
           <p class="mt-4 text-base leading-relaxed text-brand-muted sm:text-lg">
-            Explore how PandaGit organizes repositories, branch graphs, line-level staging, three-way merges, and terminal sessions in a unified Windows desktop client.
+            Preview searchable commit history, line-level staging, and conflict resolution. Switch between history, staging, and merge views, then select a commit to inspect its changed files.
           </p>
         </div>
 
@@ -1121,7 +1356,7 @@ val autoStashOnSwitch = true</pre>
     <!-- ======================================================================
          E. WHY PANDAGIT? — PRODUCT PHILOSOPHY
          ====================================================================== -->
-    <section id="why-pandagit" class="relative border-b border-white/10 bg-navy-900/50 py-20 sm:py-24">
+    <section id="why-pandagit" class="page-panel relative border-b border-white/10 bg-navy-900/50 py-20 sm:py-24">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <!-- Left Column: Core Philosophy & Supporting Message -->
@@ -1134,10 +1369,10 @@ val autoStashOnSwitch = true</pre>
               <span class="block text-brand-cyan">Nothing You Don't.</span>
             </h2>
             <p class="mt-5 text-base leading-relaxed text-brand-muted sm:text-lg">
-              Built on the Java Platform and focused on Git workflows, PandaGit brings powerful version control capabilities into a dedicated desktop experience.
+              Built from a fork of JetBrains IntelliJ IDEA, PandaGit brings its mature version-control workflows into a dedicated Git desktop experience: searchable history, flexible commits, branch operations, and conflict resolution.
             </p>
             <p class="mt-4 text-sm leading-relaxed text-brand-muted/90 sm:text-base">
-              Instead of loading project compilers, language servers, and general-purpose IDE panels when you only want to inspect branches, stage changes, or resolve merge conflicts, PandaGit keeps your workspace centered on version control.
+              Instead of loading project compilers, language servers, and general-purpose IDE panels when you only want to inspect branches, stage changes, or resolve merge conflicts, PandaGit keeps your workspace centered on version control. The result is a familiar Git toolset without unrelated project setup.
             </p>
 
             <!-- Architectural Architecture Pill -->
@@ -1156,13 +1391,13 @@ val autoStashOnSwitch = true</pre>
               <div>
                 <div class="font-display text-sm font-bold text-white">PandaGit Platform Foundation</div>
                 <div class="text-xs text-brand-muted">
-                  Independent tailored exclusively for Windows desktop Git management.
+                  An independent Windows desktop client focused on repository work.
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Right Column: Five Core Pillars Checklist -->
+          <!-- Right Column: Six Core Pillars Checklist -->
           <div class="reveal-on-scroll lg:col-span-6">
             <div class="rounded-2xl border border-white/10 bg-navy-950/85 p-6 sm:p-8 shadow-xl">
               <ul class="space-y-5">
@@ -1177,7 +1412,7 @@ val autoStashOnSwitch = true</pre>
                   <div>
                     <h3 class="font-display text-base font-bold text-white">Git-Focused Experience</h3>
                     <p class="mt-1 text-sm leading-relaxed text-brand-muted">
-                      Every toolbar, shortcut, and panel is dedicated to repository history, staging, branching, and merge resolution.
+                      Keep history, staging, branching, and merge resolution together instead of navigating unrelated project tools.
                     </p>
                   </div>
                 </li>
@@ -1193,7 +1428,7 @@ val autoStashOnSwitch = true</pre>
                   <div>
                     <h3 class="font-display text-base font-bold text-white">Familiar Desktop Workflow</h3>
                     <p class="mt-1 text-sm leading-relaxed text-brand-muted">
-                      Navigable commit logs, keyboard-driven actions, and proven diff ergonomics derived from the IntelliJ Platform.
+                      Navigate commit logs, use keyboard-driven actions, and review changes with the diff ergonomics inherited from IntelliJ.
                     </p>
                   </div>
                 </li>
@@ -1209,7 +1444,7 @@ val autoStashOnSwitch = true</pre>
                   <div>
                     <h3 class="font-display text-base font-bold text-white">Powerful Repository Insights</h3>
                     <p class="mt-1 text-sm leading-relaxed text-brand-muted">
-                      Filter commit graphs by branch, author, or path to trace changes across complex multi-branch histories.
+                      Search and filter history by branch, author, date, or path; compare revisions and trace a line back to its commit.
                     </p>
                   </div>
                 </li>
@@ -1225,7 +1460,7 @@ val autoStashOnSwitch = true</pre>
                   <div>
                     <h3 class="font-display text-base font-bold text-white">Integrated Terminal</h3>
                     <p class="mt-1 text-sm leading-relaxed text-brand-muted">
-                      Drop directly into your Windows shell without leaving your repository context whenever custom CLI commands are needed.
+                      Run custom Git or shell commands in the repository context, then return to the same branch and change review.
                     </p>
                   </div>
                 </li>
@@ -1241,7 +1476,22 @@ val autoStashOnSwitch = true</pre>
                   <div>
                     <h3 class="font-display text-base font-bold text-white">Modern Developer-Oriented Interface</h3>
                     <p class="mt-1 text-sm leading-relaxed text-brand-muted">
-                      High-contrast dark navy workspace designed for crisp visual hierarchy and effortless code review on Windows 10 and Windows 11.
+                      A high-contrast workspace keeps branch state, changed files, commit details, and terminal output easy to scan on Windows.
+                    </p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-4">
+                  <span
+                    class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-brand-purple/40 bg-brand-purple/15 text-brand-magenta"
+                  >
+                    <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path d="M4.5 10.5L8 14L15.5 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <div>
+                    <h3 class="font-display text-base font-bold text-white">Flexible Local Changes</h3>
+                    <p class="mt-1 text-sm leading-relaxed text-brand-muted">
+                      Separate tasks with changelists, stage only selected lines, or set work aside with stash and shelf before switching branches.
                     </p>
                   </div>
                 </li>
@@ -1255,7 +1505,7 @@ val autoStashOnSwitch = true</pre>
     <!-- ======================================================================
          CHANGELOG / RELEASE 2026.3 SUMMARY
          ====================================================================== -->
-    <section id="changelog" class="relative border-b border-white/10 bg-navy-950 py-16 sm:py-20">
+    <section id="changelog" class="page-panel relative border-b border-white/10 bg-navy-950 py-16 sm:py-20">
       <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div class="reveal-on-scroll flex flex-col justify-between gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end">
           <div>
@@ -1265,6 +1515,9 @@ val autoStashOnSwitch = true</pre>
             <h2 class="mt-2 font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
               PandaGit 2026.3 Changelog
             </h2>
+            <p class="mt-3 max-w-2xl text-sm leading-relaxed text-brand-muted sm:text-base">
+              A focused Windows release with clearer repository history, three-way conflict resolution, and a streamlined commit workflow.
+            </p>
           </div>
           <span class="inline-flex items-center gap-2 rounded-lg border border-brand-purple/40 bg-brand-purple/15 px-3 py-1.5 font-mono text-xs text-white">
             Current Build: 2026.3 • Windows
@@ -1287,6 +1540,18 @@ val autoStashOnSwitch = true</pre>
                 <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-cyan"></span>
                 <span>Interactive file and line-level staging with streamlined commit creation.</span>
               </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-cyan"></span>
+                <span>Search and filter the Git log by commit text, hash, branch, author, date, or path.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-cyan"></span>
+                <span>Merge, rebase, and cherry-pick workflows with commit history review.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-cyan"></span>
+                <span>Amend, reword, squash, or drop commits while refining local history.</span>
+              </li>
             </ul>
           </div>
 
@@ -1305,6 +1570,18 @@ val autoStashOnSwitch = true</pre>
                 <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-magenta"></span>
                 <span>Packaged for Windows 10 and Windows 11 desktop environments.</span>
               </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-magenta"></span>
+                <span>Stash or shelve unfinished changes and restore them when switching tasks.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-magenta"></span>
+                <span>File history and line annotations to trace changes to their originating commits.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-magenta"></span>
+                <span>Fetch, pull, and push remotes while reviewing branch and commit context.</span>
+              </li>
             </ul>
           </div>
         </div>
@@ -1314,7 +1591,7 @@ val autoStashOnSwitch = true</pre>
     <!-- ======================================================================
          F. DONATION SECTION — SUPPORT PANDA GIT DEVELOPMENT
          ====================================================================== -->
-    <section id="donate" class="relative overflow-hidden border-y border-brand-cyan/15 bg-[#0A132B] py-16 sm:py-20">
+    <section id="donate" class="page-panel relative overflow-hidden border-y border-brand-cyan/15 bg-[#0A132B] py-16 sm:py-20">
       <div
         class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_82%_50%,rgba(34,211,238,0.12),rgba(10,19,43,0)_42%)]"
         aria-hidden="true"
@@ -1349,90 +1626,8 @@ val autoStashOnSwitch = true</pre>
         </div>
       </div>
     </section>
+
   </main>
-
-  <!-- ========================================================================
-       G. FOOTER
-       ======================================================================== -->
-  <footer class="border-t border-white/10 bg-[#050919] py-14">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
-        <!-- Brand Column -->
-        <div class="md:col-span-5">
-          <a href="#" class="inline-flex items-center gap-3">
-            <div class="flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg border border-brand-purple/40 bg-black">
-              <img src="./img/logo.png" alt="PandaGit Mascot" data-panda-mascot class="h-full w-full object-contain" />
-            </div>
-            <span class="font-display text-2xl font-extrabold tracking-tight">
-              <span class="text-white">Panda</span><span class="brand-git-gradient">Git</span>
-            </span>
-          </a>
-
-          <p class="mt-4 max-w-md text-sm leading-relaxed text-brand-muted">
-            A dedicated Windows desktop Git client built on the IntelliJ Platform for visual commit history, branch management, interactive staging, and three-way merge workflows.
-          </p>
-
-          <div class="mt-4 inline-flex items-center gap-2 rounded-md border border-white/10 bg-navy-900/90 px-3 py-1 font-mono text-xs text-brand-muted">
-            <span class="h-2 w-2 rounded-full bg-brand-cyan"></span>
-            <span>Version 2026.3 • Windows Only</span>
-          </div>
-        </div>
-
-        <!-- Navigation Links -->
-        <div class="md:col-span-3">
-          <h3 class="font-display text-sm font-bold uppercase tracking-wider text-white">Navigation</h3>
-          <ul class="mt-4 space-y-2.5 text-sm text-brand-muted">
-            <li><a href="#features" class="transition-colors hover:text-white">Features</a></li>
-            <li><a href="#why-pandagit" class="transition-colors hover:text-white">Why PandaGit</a></li>
-            <li><a href="#screenshots" class="transition-colors hover:text-white">Screenshots</a></li>
-            <li><a href="#changelog" class="transition-colors hover:text-white">Changelog</a></li>
-            <li><a href="#download" class="transition-colors hover:text-white">Download</a></li>
-            <li>
-              <a href="#donate" class="inline-flex items-center gap-2 transition-colors hover:text-white">
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 8h13v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8Z" />
-                  <path d="M18 10h1a2.5 2.5 0 1 1 0 5h-2M8 4c0 1.2 1.5 1.2 1.5 2.4M13 4c0 1.2 1.5 1.2 1.5 2.4" />
-                </svg>
-                <span>Buy Me a Coffee</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Resources & Repository -->
-        <div class="md:col-span-4">
-          <h3 class="font-display text-sm font-bold uppercase tracking-wider text-white">Project &amp; Distribution</h3>
-          <ul class="mt-4 space-y-2.5 text-sm text-brand-muted">
-            <li>
-              <a
-                href="https://github.com/long2604205/panda-git-platform"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 transition-colors hover:text-white"
-              >
-                <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-                  />
-                </svg>
-                <span>GitHub Repository</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Bottom Copyright & Independent Fork Disclaimer -->
-      <div class="mt-10 border-t border-white/10 pt-6 text-xs leading-relaxed text-brand-muted/85">
-        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-          <p>Copyright &copy; 2026 <a href="#">Lion Wilson</a></p>
-          <p class="font-mono text-[11px] text-brand-muted">Built for Windows 10 &amp; Windows 11</p>
-        </div>
-      </div>
-    </div>
-  </footer>
 
   <!-- ========================================================================
        VANILLA JAVASCRIPT — INTERACTIONS, MASCOT BACKGROUND KEYING & DOWNLOAD CHECK
@@ -1597,6 +1792,328 @@ val autoStashOnSwitch = true</pre>
             menuBtn.focus();
           }
         });
+      }
+
+      function initPanelNavigation() {
+        const main = document.querySelector('main');
+        if (!main) return;
+
+        const panels = Array.from(main.children).filter(function (child) {
+          return child.classList.contains('page-panel');
+        });
+        const dots = document.getElementById('page-dots');
+        const scrollHint = document.getElementById('scroll-hint');
+        const labels = ['Home', 'Features', 'Git Workflows', 'Screenshots', 'Why PandaGit', 'Changelog', 'Donate'];
+        const duration = 1100;
+        const prefersReducedMotion =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let currentIndex = panels.findIndex(function (panel) {
+          return panel.classList.contains('active');
+        });
+        let isAnimating = false;
+        let wheelLocked = false;
+        let wheelUnlockTimer = 0;
+
+        if (currentIndex < 0) currentIndex = 0;
+
+        function updateIndicators(index) {
+          if (dots) {
+            dots.querySelectorAll('.page-dot').forEach(function (dot, dotIndex) {
+              if (dotIndex === index) {
+                dot.setAttribute('aria-current', 'true');
+              } else {
+                dot.removeAttribute('aria-current');
+              }
+            });
+          }
+
+          if (scrollHint) {
+            scrollHint.classList.toggle('is-hidden', index === panels.length - 1);
+          }
+        }
+
+        if (dots) {
+          panels.forEach(function (panel, index) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'page-dot';
+            button.setAttribute('aria-label', 'Go to ' + (labels[index] || panel.id || 'page'));
+            button.addEventListener('click', function () {
+              navigateTo(index, null, true);
+            });
+            dots.appendChild(button);
+          });
+        }
+
+        function getTransition(fromIndex, toIndex) {
+          const direction = toIndex > fromIndex ? 1 : -1;
+          const pair = Math.min(fromIndex, toIndex);
+          const effect = Math.abs(toIndex - fromIndex) === 1 ? pair % 3 : 0;
+
+          if (effect === 1) {
+            return direction > 0
+              ? {
+                  enter: { x: 100, y: 0, scale: 1, opacity: 1 },
+                  exit: { x: -100, y: 0, scale: 1, opacity: 0 },
+                }
+              : {
+                  enter: { x: -100, y: 0, scale: 1, opacity: 1 },
+                  exit: { x: 100, y: 0, scale: 1, opacity: 0 },
+                };
+          }
+
+          if (effect === 2) {
+            return direction > 0
+              ? {
+                  enter: { x: 0, y: 0, scale: 2, opacity: 0 },
+                  exit: { x: 0, y: 0, scale: 0.5, opacity: 0 },
+                }
+              : {
+                  enter: { x: 0, y: 0, scale: 0.5, opacity: 0 },
+                  exit: { x: 0, y: 0, scale: 1.5, opacity: 0 },
+                };
+          }
+
+          return direction > 0
+            ? {
+                enter: { x: 0, y: 100, scale: 1, opacity: 1 },
+                exit: { x: 0, y: -50, scale: 0.8, opacity: 0 },
+              }
+            : {
+                enter: { x: 0, y: -100, scale: 1, opacity: 1 },
+                exit: { x: 0, y: 100, scale: 1, opacity: 0 },
+              };
+        }
+
+        function transformFor(props) {
+          return 'translate3d(' + props.x + '%, ' + props.y + '%, 0) scale(' + props.scale + ')';
+        }
+
+        function alignTarget(panel, target) {
+          if (!target || target === panel) {
+            panel.scrollTop = 0;
+            return;
+          }
+
+          const top = panel.scrollTop + target.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+          panel.scrollTo({ top: top, behavior: 'smooth' });
+        }
+
+        function navigateTo(index, target, replaceHash) {
+          if (index < 0 || index >= panels.length || isAnimating) return false;
+
+          const panel = panels[index];
+          if (index === currentIndex) {
+            alignTarget(panel, target);
+            return true;
+          }
+
+          const previousIndex = currentIndex;
+          const previousPanel = panels[previousIndex];
+          const transition = getTransition(previousIndex, index);
+          currentIndex = index;
+          updateIndicators(index);
+
+          const panelHash = '#' + (panel.id || 'home');
+          if (replaceHash && window.location.hash !== panelHash) {
+            window.history.replaceState(null, '', panelHash);
+          }
+
+          if (prefersReducedMotion) {
+            previousPanel.classList.remove('active');
+            previousPanel.style.zIndex = '';
+            panel.scrollTop = 0;
+            panel.classList.add('active');
+            alignTarget(panel, target);
+            return true;
+          }
+
+          isAnimating = true;
+          panel.scrollTop = 0;
+          previousPanel.style.zIndex = '20';
+          panel.style.zIndex = '15';
+          panel.classList.add('active');
+
+          const easing = 'cubic-bezier(0.77, 0, 0.175, 1)';
+          const exitAnimation = previousPanel.animate(
+            [
+              { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 },
+              { transform: transformFor(transition.exit), opacity: transition.exit.opacity },
+            ],
+            { duration: duration, easing: easing, fill: 'forwards' }
+          );
+          const enterAnimation = panel.animate(
+            [
+              {
+                transform: transformFor(transition.enter),
+                opacity: transition.enter.opacity,
+              },
+              { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 },
+            ],
+            { duration: duration, easing: easing, fill: 'forwards' }
+          );
+
+          panel.querySelectorAll('h1, h2, .feature-card, .desktop-window').forEach(function (element, elementIndex) {
+            element.animate(
+              [
+                { transform: 'translateY(30px)', opacity: 0 },
+                { transform: 'translateY(0)', opacity: 1 },
+              ],
+              {
+                duration: 750,
+                delay: 250 + elementIndex * 35,
+                easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+              }
+            );
+          });
+
+          enterAnimation.onfinish = function () {
+            previousPanel.classList.remove('active');
+            previousPanel.style.zIndex = '';
+            panel.style.zIndex = '';
+            exitAnimation.cancel();
+            enterAnimation.cancel();
+            alignTarget(panel, target);
+            isAnimating = false;
+          };
+
+          return true;
+        }
+
+        function canScroll(element, deltaY) {
+          if (!element || element === document.body || element === document.documentElement) return false;
+          const style = window.getComputedStyle(element);
+          if (!/(auto|scroll)/.test(style.overflowY)) return false;
+          if (element.scrollHeight <= element.clientHeight + 1) return false;
+          return deltaY > 0
+            ? element.scrollTop + element.clientHeight < element.scrollHeight - 1
+            : element.scrollTop > 1;
+        }
+
+        function panelCanScroll(panel, eventTarget, deltaY) {
+          let element = eventTarget instanceof Element ? eventTarget : panel;
+          while (element && element !== panel) {
+            if (canScroll(element, deltaY)) return true;
+            element = element.parentElement;
+          }
+          return canScroll(panel, deltaY);
+        }
+
+        function lockWheelGesture() {
+          wheelLocked = true;
+          window.clearTimeout(wheelUnlockTimer);
+          wheelUnlockTimer = window.setTimeout(function () {
+            wheelLocked = false;
+          }, 250);
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+          link.addEventListener('click', function (event) {
+            const hash = link.getAttribute('href');
+            if (!hash || hash === '#') return;
+
+            const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+            if (!target || !main.contains(target)) return;
+
+            const panel = target.closest('.page-panel');
+            const index = panels.indexOf(panel);
+            if (index < 0) return;
+
+            event.preventDefault();
+            if (navigateTo(index, target, false) && window.location.hash !== hash) {
+              window.history.pushState(null, '', hash);
+            }
+          });
+        });
+
+        window.addEventListener('popstate', function () {
+          const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+          if (!target) return;
+          const index = panels.indexOf(target.closest('.page-panel'));
+          if (index >= 0) navigateTo(index, target, false);
+        });
+
+        if (window.location.hash) {
+          const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+          if (target) {
+            const index = panels.indexOf(target.closest('.page-panel'));
+            if (index >= 0 && index !== currentIndex) navigateTo(index, target, false);
+            else if (index >= 0) alignTarget(panels[index], target);
+          }
+        }
+
+        window.addEventListener(
+          'wheel',
+          function (event) {
+            if (event.ctrlKey || event.deltaY === 0) return;
+            if (isAnimating || wheelLocked) {
+              event.preventDefault();
+              lockWheelGesture();
+              return;
+            }
+
+            const deltaY = event.deltaY;
+            if (panelCanScroll(panels[currentIndex], event.target, deltaY)) return;
+
+            event.preventDefault();
+            lockWheelGesture();
+            navigateTo(currentIndex + (deltaY > 0 ? 1 : -1), null, true);
+          },
+          { passive: false }
+        );
+
+        let touchStartY = 0;
+        let touchStartScrollTop = 0;
+        window.addEventListener(
+          'touchstart',
+          function (event) {
+            if (!event.touches.length) return;
+            touchStartY = event.touches[0].clientY;
+            touchStartScrollTop = panels[currentIndex].scrollTop;
+          },
+          { passive: true }
+        );
+
+        window.addEventListener(
+          'touchend',
+          function (event) {
+            if (!event.changedTouches.length || isAnimating) return;
+            if (panels[currentIndex].scrollTop !== touchStartScrollTop) return;
+
+            const difference = touchStartY - event.changedTouches[0].clientY;
+            if (Math.abs(difference) < 50) return;
+            navigateTo(currentIndex + (difference > 0 ? 1 : -1), null, true);
+          },
+          { passive: true }
+        );
+
+        document.addEventListener('keydown', function (event) {
+          if (isAnimating || event.altKey || event.ctrlKey || event.metaKey) return;
+
+          const target = event.target;
+          if (
+            target instanceof HTMLElement &&
+            (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON|A|SUMMARY)$/.test(target.tagName))
+          ) {
+            return;
+          }
+
+          if (event.key === 'PageDown' || event.key === 'ArrowDown' || event.key === ' ') {
+            event.preventDefault();
+            navigateTo(currentIndex + 1, null, true);
+          } else if (event.key === 'PageUp' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            navigateTo(currentIndex - 1, null, true);
+          } else if (event.key === 'Home') {
+            event.preventDefault();
+            navigateTo(0, null, true);
+          } else if (event.key === 'End') {
+            event.preventDefault();
+            navigateTo(panels.length - 1, null, true);
+          }
+        });
+
+        updateIndicators(currentIndex);
       }
 
       function initDownloadMenu() {
@@ -1838,6 +2355,7 @@ val autoStashOnSwitch = true</pre>
       document.addEventListener('DOMContentLoaded', function () {
         initMascotImages();
         initMobileMenu();
+        initPanelNavigation();
         initDownloadMenu();
         initWorkspacePreview();
         initScrollReveal();
